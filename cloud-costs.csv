@@ -1,0 +1,5 @@
+﻿serviceName,amount,currency,region,usageDate,description
+Amazon EC2,25.50,USD,ap-south-1,2026-08-01,EC2 usage
+Amazon S3,10.00,USD,ap-south-1,2026-09-01,S3 storage
+AWS Lambda,15.00,USD,ap-south-1,2026-10-01,Lambda usage
+Amazon RDS,40.00,USD,ap-south-1,2026-11-01,RDS database
