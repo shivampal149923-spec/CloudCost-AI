@@ -1,5 +1,7 @@
 
 import { useState, useEffect } from "react";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 import {
   getCosts,
   getCostSummary,
@@ -18,6 +20,7 @@ import {
   ExternalLink, Gauge, Wallet, BarChart3, PieChart, Target,
   ShieldCheck, Menu, X
 } from "lucide-react";
+import SettingsPage from "./components/Settings";
 
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis,
@@ -120,6 +123,178 @@ function CostManagement({ costs, loading, onUpdateCost, onDeleteCost }) {
     }
   };
 
+  const handleExportCSV = () => {
+    console.log("Export CSV button clicked!");
+
+    if (!costs || costs.length === 0) {
+      alert("No cost records available to export.");
+      return;
+    }
+
+    const headers = [
+      "Service Name",
+      "Amount",
+      "Currency",
+      "Region",
+      "Usage Date",
+      "Description"
+    ];
+
+    const escapeCSV = (value) =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+    const rows = costs.map((cost) => [
+      cost.serviceName,
+      cost.amount,
+      cost.currency,
+      cost.region,
+      cost.usageDate
+        ? new Date(cost.usageDate).toISOString().split("T")[0]
+        : "",
+      cost.description
+    ]);
+
+    const csvContent = [
+      headers.map(escapeCSV).join(","),
+      ...rows.map((row) => row.map(escapeCSV).join(","))
+    ].join("\n");
+
+    const blob = new Blob(["\uFEFF" + csvContent], {
+      type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `CloudCost-Report-${new Date().toISOString().split("T")[0]}.csv`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+    alert("CSV report downloaded successfully!");
+  };
+
+const handleExportPDF = () => {
+  if (!costs || costs.length === 0) {
+    alert("No cost records available to export.");
+    return;
+  }
+
+  const doc = new jsPDF();
+
+  const totalSpend = costs.reduce(
+    (total, cost) => total + Number(cost.amount || 0),
+    0
+  );
+
+  // Report Header
+  doc.setFillColor(35, 45, 75);
+  doc.rect(0, 0, 210, 42, "F");
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(22);
+  doc.setFont("helvetica", "bold");
+  doc.text("CloudCost AI", 14, 18);
+
+  doc.setFontSize(13);
+  doc.setFont("helvetica", "normal");
+  doc.text("Cloud Cost Management Report", 14, 29);
+
+  // Report Details
+  doc.setTextColor(40, 40, 40);
+  doc.setFontSize(10);
+  doc.text(
+    `Generated Date: ${new Date().toLocaleDateString()}`,
+    14,
+    53
+  );
+  doc.text(`Total Records: ${costs.length}`, 14, 61);
+
+  doc.setFontSize(15);
+  doc.setFont("helvetica", "bold");
+  doc.text(
+    `Total Spending: $${totalSpend.toFixed(2)}`,
+    14,
+    74
+  );
+
+  // Cost Records Table
+  autoTable(doc, {
+    startY: 84,
+    head: [[
+      "Service",
+      "Amount",
+      "Currency",
+      "Region",
+      "Usage Date"
+    ]],
+
+    body: costs.map((cost) => [
+      cost.serviceName || "N/A",
+      Number(cost.amount || 0).toFixed(2),
+      cost.currency || "USD",
+      cost.region || "N/A",
+      cost.usageDate
+        ? new Date(cost.usageDate).toLocaleDateString()
+        : "N/A"
+    ]),
+
+    theme: "striped",
+
+    headStyles: {
+      fillColor: [35, 45, 75],
+      textColor: [255, 255, 255],
+      fontStyle: "bold"
+    },
+
+    alternateRowStyles: {
+      fillColor: [240, 244, 250]
+    },
+
+    styles: {
+      fontSize: 9,
+      cellPadding: 4,
+      overflow: "linebreak"
+    },
+
+    margin: {
+      left: 14,
+      right: 14,
+      bottom: 20
+    }
+  });
+
+  // Page Numbers
+  const pageCount = doc.internal.getNumberOfPages();
+
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+
+    doc.setFontSize(9);
+    doc.setTextColor(100, 100, 100);
+
+    doc.text(
+      `CloudCost AI | Page ${i} of ${pageCount}`,
+      14,
+      doc.internal.pageSize.height - 10
+    );
+  }
+
+  // Download PDF
+  doc.save(
+    `CloudCost-Professional-Report-${new Date()
+      .toISOString()
+      .split("T")[0]}.pdf`
+  );
+
+  alert("Professional PDF report downloaded successfully!");
+};
+
+
   return (
     <section className="content-section">
       <div className="panel">
@@ -127,6 +302,18 @@ function CostManagement({ costs, loading, onUpdateCost, onDeleteCost }) {
           title="Cost Management"
           subtitle="View, edit and delete your cloud cost records."
         />
+        <button
+  onClick={handleExportCSV}
+  disabled={loading || !costs || costs.length === 0}
+>
+  Export CSV
+</button>
+<button
+  onClick={handleExportPDF}
+  disabled={loading || !costs || costs.length === 0}
+>
+  Export PDF
+</button>
 
         {loading ? (
           <p>Loading cost records...</p>
@@ -2026,7 +2213,8 @@ const handleDeleteCost = async (id) => {
     costs={recentCosts}
   />
 ),
-    "AWS Resources": <AWSResources costs={recentCosts} />
+    "AWS Resources": <AWSResources costs={recentCosts} />,
+    "Settings": <SettingsPage />,
   };
 
   const selectPage = (page) => {
@@ -2070,7 +2258,10 @@ const handleDeleteCost = async (id) => {
             <h4>Optimize smarter</h4>
             <p>Use intelligent insights to make better cloud decisions.</p>
           </div>
-          <button className="nav-item settings-item" onClick={() => window.alert("Settings will be added in a future version.")}>
+          <button
+  className={`nav-item settings-item ${activePage === "Settings" ? "active" : ""}`}
+  onClick={() => selectPage("Settings")}
+>
             <Settings size={19} /><span>Settings</span>
           </button>
           <div className="profile">
