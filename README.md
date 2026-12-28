@@ -19,6 +19,30 @@ CloudCost-AI is a web-based cloud cost monitoring and prediction platform develo
 - **Settings:** Manage workspace preferences and default currency.
 - **MongoDB Integration:** Store and manage cloud cost records.
 
+## 📸 Project Screenshots
+
+### 1. Dashboard
+![CloudCost AI Dashboard](screenshots/dashboard.png)
+
+### 2. Cost Management
+![Cost Management](screenshots/cost-management.png)
+
+### 3. Cost Analytics
+![Cost Analytics](screenshots/cost-analytics.png)
+
+### 4. AI Predictions
+![AI Predictions](screenshots/ai-predictions.png)
+
+### 5. Anomaly Detection
+![Anomaly Detection](screenshots/anomaly-detection.png)
+
+### 6. Cost Optimization Recommendations
+![Recommendations](screenshots/recommendations.png)
+
+### 7. AWS Resources
+![AWS Resources](screenshots/aws-resources.png)
+
+
 ## 🛠️ Technology Stack
 
 | Component | Technologies |
