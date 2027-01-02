@@ -2,19 +2,24 @@
 
 **Monitor cloud spending, predict future costs, detect anomalies, and optimize cloud expenses with AI-powered insights.**
 
-CloudCost-AI is a web-based cloud cost monitoring and prediction platform developed to help users manage cloud expenses, analyze historical spending, identify unusual cost patterns, and forecast future costs using Machine Learning.
+CloudCost-AI is a web-based cloud cost monitoring and prediction platform designed to help users manage cloud expenses, analyze historical spending, identify unusual cost patterns, and forecast future costs using Machine Learning.
+
+## 🚀 Live Demo
+
+- **Frontend:** [(https://cloud-cost-ai-plum.vercel.app)]
+- **Backend API:** https://cloudcost-ai-1.onrender.com
+- **Backend Health Check:** https://cloudcost-ai-1.onrender.com/api/health
 
 ## 🚀 Key Features
 
-- **Interactive Dashboard:** View cloud spending, monthly budgets, and cost summaries.
+- **Interactive Dashboard:** Monitor cloud spending, monthly budgets, and cost summaries.
 - **Cost Management:** Add, view, edit, and delete cloud cost records.
-- **CSV Import:** Import cloud cost records through CSV files.
-- **CSV Export:** Download cost records as CSV reports.
-- **Professional PDF Reports:** Generate downloadable PDF reports with formatted tables, spending summaries, and page numbers.
-- **Cost Analytics:** Analyze historical cloud spending and service-wise expenses.
-- **AI Cost Prediction:** Forecast future cloud expenses using Linear Regression.
+- **CSV Import & Export:** Import and download cloud cost records.
+- **PDF Reports:** Generate downloadable reports with formatted tables and spending summaries.
+- **Cost Analytics:** Analyze historical spending and service-wise expenses.
+- **AI Cost Prediction:** Forecast future expenses using Linear Regression.
 - **Anomaly Detection:** Identify unusual changes in cloud spending.
-- **Cost Optimization Recommendations:** Get suggestions to reduce unnecessary cloud expenses.
+- **Cost Optimization:** Get recommendations to reduce unnecessary expenses.
 - **AWS Resources Dashboard:** View cloud resource information using demonstration data.
 - **Settings:** Manage workspace preferences and default currency.
 - **MongoDB Integration:** Store and manage cloud cost records.
@@ -22,7 +27,7 @@ CloudCost-AI is a web-based cloud cost monitoring and prediction platform develo
 ## 📸 Project Screenshots
 
 ### 1. Dashboard
-![CloudCost AI Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 
 ### 2. Cost Management
 ![Cost Management](screenshots/cost-management.png)
@@ -42,7 +47,6 @@ CloudCost-AI is a web-based cloud cost monitoring and prediction platform develo
 ### 7. AWS Resources
 ![AWS Resources](screenshots/aws-resources.png)
 
-
 ## 🛠️ Technology Stack
 
 | Component | Technologies |
@@ -54,6 +58,7 @@ CloudCost-AI is a web-based cloud cost monitoring and prediction platform develo
 | Visualization | Recharts |
 | PDF Generation | jsPDF, jsPDF-AutoTable |
 | HTTP Requests | Axios |
+| Deployment | Vercel, Render |
 | Version Control | Git, GitHub |
 
 ## 📂 Project Structure
@@ -77,7 +82,6 @@ CloudCost-AI/
 │   └── models/
 │
 ├── linux/
-│
 ├── README.md
 └── .gitignore
 ```
@@ -88,7 +92,6 @@ CloudCost-AI/
 
 ```bash
 git clone https://github.com/shivampal149923-spec/CloudCost-AI.git
-
 cd CloudCost-AI
 ```
 
@@ -99,7 +102,7 @@ cd backend
 npm install
 ```
 
-Create a `.env` file in the backend folder:
+Create a `.env` file inside the backend folder:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
@@ -109,10 +112,10 @@ PORT=5000
 Start the backend:
 
 ```bash
-npm.cmd exec nodemon -- server.js
+node server.js
 ```
 
-The backend will run on:
+Backend runs locally at:
 
 ```text
 http://localhost:5000
@@ -128,35 +131,35 @@ npm install
 npm run dev
 ```
 
-Open the local URL provided by Vite in your browser.
+Open the local URL provided by Vite.
 
 ### 4. Machine Learning Setup
 
-Create and activate a Python virtual environment from the project root:
+From the project root:
 
 ```bash
 python -m venv ml-env
 ```
 
-Windows PowerShell:
+Activate the environment in Windows PowerShell:
 
 ```powershell
 .\ml-env\Scripts\Activate.ps1
 ```
 
-Install the required Python dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Refer to the scripts in the `ml/` directory for model training and prediction.
+Refer to the scripts inside the `ml/` directory for model training and prediction.
 
 ## 🤖 Machine Learning
 
 CloudCost-AI uses Machine Learning to analyze historical cloud spending and estimate future costs.
 
-Current capabilities include:
+Current capabilities:
 
 - Historical cloud cost analysis.
 - Linear Regression-based cost prediction.
@@ -173,26 +176,37 @@ Users can generate:
 - Historical spending summaries.
 - Service-wise cost information.
 
+## ☁️ Deployment Architecture
+
+The application is deployed using:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+
+The frontend communicates with the deployed backend through REST APIs, while MongoDB Atlas stores application cost records.
+
 ## 🔐 Security
 
-- Keep database credentials inside environment variables.
+- Store database credentials in environment variables.
 - Never upload `.env` files or private database credentials to GitHub.
-- Do not upload real billing information without removing sensitive details.
+- Avoid uploading sensitive real billing information.
 
 ## 📌 Current Project Status
 
-The following features have been implemented:
+Implemented features:
 
-- React-based dashboard.
+- React-based interactive dashboard.
 - Cost management and database integration.
 - CSV import and export.
-- Professional PDF report generation.
+- PDF report generation.
 - Machine Learning-based cost prediction.
 - Anomaly detection.
 - Cost optimization recommendations.
 - Workspace settings.
+- Frontend and backend deployment.
 
-**Important:** Live AWS Cost Explorer integration and cloud deployment are not currently implemented. AWS resource information currently uses demonstration data, and the application works with stored cost records.
+**Important:** Live AWS Cost Explorer integration is not implemented yet. AWS resource information currently uses demonstration data, and the application works with stored cost records.
 
 ## 🔮 Future Enhancements
 
@@ -200,7 +214,6 @@ The following features have been implemented:
 - Azure and Google Cloud billing integration.
 - Advanced Machine Learning forecasting.
 - User authentication and role-based access.
-- Cloud deployment.
 - Automated cost alerts.
 - Enhanced reporting and analytics.
 
